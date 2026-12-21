@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>マーケット朝刊 2026年12月22日（火）</title>
+<style>
+:root{
+  --bg:#f7f0e1; --surface:#fffaf0; --ink:#3a2a18; --muted:#7a6547;
+  --line:#e3d3ab; --amber:#d9a441; --shadow:0 2px 10px rgba(90,64,20,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1d150c; --surface:#2a1f12; --ink:#f3e7cf; --muted:#c2ab7f;
+    --line:#4a3a20; --amber:#d9a441; --shadow:0 2px 10px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  min-height:100dvh; display:flex; flex-direction:column;
+  padding:max(env(safe-area-inset-top),18px) 16px max(env(safe-area-inset-bottom),16px);
+}
+.wrap{width:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;flex:1}
+header{padding:6px 2px 14px;border-bottom:3px double var(--amber);margin-bottom:16px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--muted);margin:0 0 4px}
+h1{margin:0;font-size:34px;font-weight:900;letter-spacing:.04em;line-height:1.15}
+.dateline{margin:8px 0 0;font-size:14.5px;color:var(--muted);font-weight:600}
+.dateline .upd{color:var(--ink)}
+main{display:flex;flex-direction:column;gap:12px;flex:1}
+.card{
+  display:flex;align-items:stretch;gap:0;text-decoration:none;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);overflow:hidden;flex:1;min-height:96px;
+}
+.card:active{transform:scale(.99)}
+.card .bar{width:8px;background:var(--accent);flex:none}
+.card-body{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:14px 6px 14px 16px;flex:1;min-width:0}
+.card-title{font-size:20px;font-weight:800;line-height:1.25}
+.card-desc{font-size:13.5px;color:var(--muted);line-height:1.45}
+.card-meta{font-size:12.5px;font-weight:700;color:var(--accent);margin-top:2px}
+.chev{align-self:center;font-size:26px;color:var(--muted);padding:0 14px 0 4px}
+footer{padding:14px 2px 0;font-size:12px;color:var(--muted);text-align:center}
+@media (min-width:700px){
+  h1{font-size:42px}
+  .card-title{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">MORNING MARKET PAGES</p>
+    <h1>マーケット朝刊</h1>
+    <p class="dateline">2026年12月22日（火）<span class="upd">　07:41 更新</span></p>
+  </header>
+  <main>
+      <a class="card" href="economy.html" style="--accent:#b4232a">
+        <span class="bar" aria-hidden="true"></span>
+        <span class="card-body">
+          <span class="card-title">経済ニュースまとめ</span>
+          <span class="card-desc">日経・ロイター・Bloombergほか、朝の要点と市場指標39本</span>
+          <span class="card-meta">2026年12月22日分</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="articles.html" style="--accent:#8a5a12">
+        <span class="bar" aria-hidden="true"></span>
+        <span class="card-body">
+          <span class="card-title">ロイター・Bloomberg記事一覧</span>
+          <span class="card-desc">その朝の主要記事を、見出しと要約で一通り</span>
+          <span class="card-meta">2026年12月22日分</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="funds.html" style="--accent:#1d5c4d">
+        <span class="bar" aria-hidden="true"></span>
+        <span class="card-body">
+          <span class="card-title">基準価額一覧</span>
+          <span class="card-desc">北洋銀行の窓口取扱41ファンド、ベンチマーク比較つき</span>
+          <span class="card-meta">2026年12月22日更新</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+      <a class="card" href="reports.html" style="--accent:#274b73">
+        <span class="bar" aria-hidden="true"></span>
+        <span class="card-body">
+          <span class="card-title">マーケットレポート一覧</span>
+          <span class="card-desc">証券会社・アセット各社のレポート18本を横断</span>
+          <span class="card-meta">2026年12月22日更新</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+  </main>
+  <footer>毎朝更新。リンクを知っている人だけが見られます。</footer>
+</div>
+</body>
+</html>

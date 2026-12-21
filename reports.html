@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>マーケットレポート一覧</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#edf0f3; --surface:#ffffff; --surface2:#f4f6f8;
+    --ink:#16233c; --sub:#5b6b82; --faint:#8a97a9;
+    --line:#d7dee7; --line2:#c3cedb;
+    --navy:#16305e; --accent:#0e6e8c; --accent-bg:#e2f0f4;
+    --red:#b3372f; --amber:#9a6206; --amber-bg:#fdf3dd; --amber-line:#e3c47c;
+    --chip:#eef2f6; --shadow:0 1px 2px rgba(18,34,64,.06),0 4px 14px rgba(18,34,64,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1320; --surface:#151e30; --surface2:#1a2539;
+      --ink:#e6ecf5; --sub:#a7b4c8; --faint:#75859c;
+      --line:#26334b; --line2:#33455f;
+      --navy:#9db9e8; --accent:#5fc3dd; --accent-bg:#16303c;
+      --red:#ef8a80; --amber:#eec27a; --amber-bg:#332a14; --amber-line:#6e5a26;
+      --chip:#1c2940; --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+    font-size:15px; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,select,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px}
+
+  /* ---- top strip ---- */
+  .topbar{
+    background:var(--navy); color:#fff; margin:0 -16px; padding:18px 20px 16px;
+  }
+  @media (prefers-color-scheme: dark){ .topbar{background:#101c33;color:#e6ecf5;border-bottom:1px solid var(--line)} }
+  .topbar .asof{font-size:13px;opacity:.85;letter-spacing:.02em}
+  .topbar h1{
+    font-family:"Noto Serif JP",serif;font-size:clamp(21px,4.5vw,28px);
+    margin:2px 0 4px;font-weight:700;line-height:1.35;
+  }
+  .topbar p{margin:0;font-size:13.5px;opacity:.88;max-width:44em}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .stat{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    border-radius:8px;padding:5px 12px;font-size:13px;
+  }
+  .stat b{font-size:16px;font-variant-numeric:tabular-nums;margin-right:2px}
+  @media (prefers-color-scheme: dark){ .stat{background:var(--surface2);border-color:var(--line)} }
+
+  /* ---- filters ---- */
+  .filters{
+    position:sticky;top:0;z-index:20;background:var(--bg);
+    padding:14px 0 10px;border-bottom:1px solid var(--line);
+  }
+  .frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .frow + .frow{margin-top:8px}
+  .flabel{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.06em;min-width:3.2em}
+  .chip{
+    border:1px solid var(--line2);background:var(--surface);border-radius:999px;
+    padding:6px 14px;font-size:13.5px;font-weight:500;min-height:36px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .chip .n{font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .chip[aria-pressed="true"] .n{color:rgba(255,255,255,.75)}
+  @media (prefers-color-scheme: dark){
+    .chip[aria-pressed="true"]{background:#2c4a80;border-color:#2c4a80}
+  }
+  select,input[type="search"]{
+    min-height:38px;border:1px solid var(--line2);border-radius:8px;
+    background:var(--surface);padding:6px 10px;font-size:14px;
+  }
+  select{max-width:100%}
+  input[type="search"]{flex:1 1 160px;min-width:0}
+  .clearbtn{
+    border:none;background:none;color:var(--accent);font-weight:700;
+    font-size:13.5px;padding:8px 6px;min-height:36px;text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .resultline{font-size:13px;color:var(--sub);margin-top:8px}
+  .resultline b{color:var(--ink)}
+
+  /* ---- report list (newest first) ---- */
+  main{margin-top:6px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    box-shadow:var(--shadow);margin-top:12px;padding:16px 18px 14px;
+    display:grid;grid-template-columns:100px 1fr;gap:4px 18px;
+  }
+  .datecol{padding-top:2px}
+  .datecol .d{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25;color:var(--navy)}
+  .datecol .d small{font-size:12px;font-weight:700}
+  .datecol .ago{font-size:11.5px;color:var(--faint);margin-top:2px}
+  .datecol .nodate{font-size:13px;font-weight:700;color:var(--amber);line-height:1.4}
+  .freq{
+    display:inline-block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.08em;
+    padding:2px 8px;border-radius:4px;background:var(--accent-bg);color:var(--accent);
+  }
+  .meta{font-size:13px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+  .meta .company{font-weight:700;color:var(--ink)}
+  .title{margin:3px 0 0;font-size:17px;font-weight:700;line-height:1.5}
+  .title a{color:var(--ink);text-decoration:none}
+  .title a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+  .summary{margin:7px 0 0;font-size:14px;color:var(--sub);line-height:1.75}
+  .datenote{margin:6px 0 0;font-size:12.5px;color:var(--amber)}
+  .cardfoot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}
+  .tag{
+    border:1px solid var(--line);background:var(--chip);border-radius:999px;
+    font-size:12px;padding:4px 11px;min-height:32px;color:var(--sub);font-weight:500;
+  }
+  .tag:hover{border-color:var(--accent);color:var(--accent)}
+  .readlink{
+    margin-left:auto;font-size:13.5px;font-weight:700;color:var(--accent);
+    text-decoration:none;padding:7px 4px;min-height:36px;display:inline-flex;align-items:center;gap:4px;
+  }
+  .readlink:hover{text-decoration:underline;text-underline-offset:3px}
+
+  .empty{
+    margin-top:36px;text-align:center;color:var(--sub);background:var(--surface);
+    border:1px dashed var(--line2);border-radius:12px;padding:36px 20px;
+  }
+  .empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
+
+  footer{margin-top:40px;font-size:12.5px;color:var(--faint);line-height:1.8;border-top:1px solid var(--line);padding-top:14px}
+
+  @media (max-width:600px){
+    .card{grid-template-columns:1fr;padding:14px 15px 12px}
+    .datecol{display:flex;align-items:center;gap:10px;padding:0}
+    .datecol .d{font-size:15px}
+    .datecol .ago{margin:0}
+    .freq{margin:0}
+    .title{font-size:16px}
+    .readlink{margin-left:0}
+    .flabel{min-width:0;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<style id="mp-nav-style">
+.mp-nav{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+ background:#f7f0e1;color:#3a2a18;border-bottom:2px solid #d9a441;
+ padding:10px 14px calc(10px);box-sizing:border-box}
+.mp-nav *{box-sizing:border-box}
+.mp-nav .mp-row{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto}
+.mp-nav .mp-home{font-weight:800;font-size:17px;color:#3a2a18;text-decoration:none;white-space:nowrap;
+ display:flex;align-items:center;gap:7px;padding:6px 2px}
+.mp-nav .mp-home .mp-mark{display:inline-block;width:12px;height:12px;border-radius:3px;
+ background:linear-gradient(135deg,#d9a441,#b4232a)}
+.mp-nav .mp-tabs{display:flex;gap:6px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.mp-nav .mp-tabs::-webkit-scrollbar{display:none}
+.mp-nav .mp-tab{white-space:nowrap;text-decoration:none;color:#5b4630;font-size:14px;font-weight:700;
+ padding:8px 13px;border-radius:999px;border:1px solid #e0cf9f;background:#fffaf0;line-height:1}
+.mp-nav .mp-tab[aria-current="page"]{background:#3a2a18;color:#f7f0e1;border-color:#3a2a18}
+@media (max-width:560px){
+ .mp-nav{padding:8px 10px}
+ .mp-nav .mp-row{flex-wrap:wrap;gap:6px}
+ .mp-nav .mp-home{font-size:16px}
+ .mp-nav .mp-tabs{margin-left:0;width:100%}
+ .mp-nav .mp-tab{flex:1;text-align:center;padding:9px 4px;font-size:13.5px}
+}
+@media (prefers-color-scheme:dark){
+ .mp-nav{background:#241a10;color:#f3e7cf;border-bottom-color:#d9a441}
+ .mp-nav .mp-home{color:#f3e7cf}
+ .mp-nav .mp-tab{background:#32240f;color:#e8d5ae;border-color:#57431f}
+ .mp-nav .mp-tab[aria-current="page"]{background:#d9a441;color:#241a10;border-color:#d9a441}
+}
+</style>
+<nav class="mp-nav" aria-label="マーケット朝刊"><div class="mp-row"><a class="mp-home" href="index.html"><span class="mp-mark"></span>マーケット朝刊</a><div class="mp-tabs"><a class="mp-tab" href="economy.html">経済ニュース</a><a class="mp-tab" href="articles.html">記事一覧</a><a class="mp-tab" href="funds.html">基準価額</a><a class="mp-tab" href="reports.html" aria-current="page">レポート</a></div></div></nav>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="asof" id="asof"></div>
+    <h1>証券・アセット・シンクタンクの最新号</h1>
+    <p>各社が公開しているマーケットレポートの最新号を、発行日の新しい順に並べています。日次・週次・月次などの頻度は各カードのバッジで表示。要約は各号の要点で、本文はリンク先で読めます。</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="filters" role="region" aria-label="絞り込み">
+    <div class="frow" id="themeRow">
+      <span class="flabel">テーマ</span>
+    </div>
+    <div class="frow">
+      <span class="flabel">会社</span>
+      <select id="companySel" aria-label="会社で絞り込む"></select>
+      <input type="search" id="q" placeholder="キーワード（タイトル・要約）" aria-label="キーワード検索">
+      <button type="button" class="clearbtn" id="clearBtn" hidden>絞り込みを解除</button>
+    </div>
+    <div class="resultline" id="resultLine" aria-live="polite"></div>
+  </div>
+
+  <main id="main"></main>
+  <div class="empty" id="empty" hidden>
+    <b>該当するレポートがありません</b>
+    条件を変えるか、絞り込みを解除してみてください。
+  </div>
+
+  <footer>
+    要約は各レポートの内容を短くまとめたもので、投資判断の材料として使う場合は必ず元レポートの本文をご確認ください。
+  </footer>
+</div>
+
+<script>
+var DATA = {"asof": "2026-12-22", "reports": [{"company": "楽天証券", "report_name": "3分でわかる！今日の投資戦略", "frequency": "日次", "title": "半導体・AI関連株、売られ過ぎ？少し投資して様子見（窪田真之）", "date": "2026-12-21", "url": "https://media.rakuten-sec.net/articles/-/54376?category=3minutes", "summary": "AI過剰投資懸念で急落したAI半導体関連株は売られ過ぎとみる。米国中間選挙で共和党が大敗しデータセンター建設にブレーキがかかるため2027年には半導体需要の減速が予想され、韓国・中国勢のメモリー巨額投資で2027〜28年に一時的な供給過剰もあり得るが、調整は1年以内で深刻な不況にはならないとする。短期の波乱は続くものの、長期投資の視点で少し保有して様子見を勧める。", "themes": ["株式", "日本", "米国"]}, {"company": "野村アセットマネジメント", "report_name": "石黒英之のMarket Navi", "frequency": "日次", "title": "VIXで考える27年の株価急落時の対処法は？", "date": "2026-12-21", "url": "https://www.nomura-am.co.jp/market/marketcomment/20261221_Global_Markets_VIX_Equity.pdf", "summary": "2027年もグローバル株は上昇基調だが、AI投資の収益化・資金調達懸念や地政学リスクで乱高下を想定する。2009年以降、米VIXが30以上35未満の局面で投資した場合のS&P500の2年後平均上昇率は37％、35以上40未満で42％、40以上で59％、上昇確率は30以上で100％だった。積立を続けつつ、不安心理が高まった局面では余裕資金の範囲で追加投資の検討を勧める。", "themes": ["株式", "米国", "世界"]}, {"company": "東海東京証券", "report_name": "モーニングニュース", "frequency": "日次", "title": "モーニングニュース No.5684", "date": "2026-12-21", "url": "https://www.tokaitokyo.co.jp/pdf/investment/Mnews.pdf", "summary": "本日の日本株は米国株高を受け上昇を予想し、CME日経平均先物61,465円付近がメド。週末の米市場ではシスコやクラウドストライクなどセキュリティ関連への物色が目立ち、日本でもトレンドマイクロ等の連れ高に注目する。もっとも前回高値（12月4日の62,157円）に接近する場面では上値の重さが意識され、クリスマス前の薄商いで材料への反応が大きくなりやすい。参考銘柄はヤマハ発（7272）で、2026年12月期営業利益は前年比＋106％の2,600億円と最高益見通し。", "themes": ["株式", "日本", "米国"]}, {"company": "野村證券", "date": "2026-12-21", "frequency": "日次", "report_name": "マーケット解説（ウェルスタイル）", "summary": "日銀は12月会合で政策金利を1.50％程度へ引き上げ（2026年3度目、年3回は1989年以来37年ぶり）、浅田・佐藤両委員が反対した。声明文から「引き続き経済活動をしっかりとサポートしていく」が削除され、中立金利レンジ中央への接近を日銀自身が意識していると読む。野村のメインシナリオは2027年3月の追加利上げ1回でターミナルレート1.75％、リスクシナリオは同年3月・6月の2回で、FRBの1月・3月連続利上げ予想とは密度で伍するのは難しいとする。", "themes": ["債券", "為替", "日本"], "title": "日銀、政策金利1.5％に引き上げ決定 野村證券は2027年3月の利上げ後、据え置きを予想", "url": "https://www.nomura.co.jp/wealthstyle/article/0996/"}, {"company": "東海東京証券", "date": "2026-12-21", "frequency": "日次", "report_name": "米国市況ニュース", "summary": "12月18日の米国株は全面高で、NYダウ49,574.63（+1.23%）、S&P500 7,301.33（+1.46%）、ナスダック24,888.18（+1.92%）、半導体指数は+0.14%。AI経済を巡るセンチメント改善と消費者マインドの堅調を示す指標を背景に持ち高調整の買いが広がり、エネルギーと一般消費財が2％超高、ナスダック100組入れを控えたアンソロピックやサイバーセキュリティ銘柄が急伸した。米10年債利回りは4.98％、ドル円は161.87円、WTI原油は81.55ドル（+0.43%）で、11月景気先行指数は前月比0.5％低下、12月ミシガン大消費者態度指数確報は56.4だった。", "themes": ["株式", "債券", "為替", "米国"], "title": "米国市況ニュース", "url": "https://www.tokaitokyo.co.jp/pdf/investment/USnews.pdf"}, {"company": "大和証券", "report_name": "ダイワ投資戦略ウィークリー公開版", "frequency": "週次", "title": "金利環境や地政学の変化を見据える", "date": "2026-12-21", "url": "https://www.daiwa.jp/market/report/weekly/", "summary": "日本株は米SOX指数の動きに左右され、日経平均は週後半に6万円台を回復した。今週は新たな材料に乏しく年末休暇前で売買も細りやすいため、日経平均は6万円を中心としたレンジ推移を想定し、AI・半導体関連株は荒い値動きが続くため出遅れ業種や下値耐性のある銘柄に目を向けたいとする。米国は底堅い景気を背景にFRBの引き締め観測がPER回復を妨げるが、エネルギー価格高騰による物価上昇圧力は2027年前半に緩和し、過度な引き締め警戒の後退が株式市場を支えるとみる。", "themes": ["株式", "為替", "日本", "米国"]}, {"company": "三菱UFJアセットマネジメント", "report_name": "投資環境ウィークリー", "frequency": "週次", "title": "投資環境ウィークリー 2026年12月21日号【日本、米国、欧州、中国】―2027年は利上げの到達点とAI投資の収益性・生産性向上が焦点に", "date": "2026-12-21", "url": "https://www.am.mufg.jp/report/weekly/261221_weekly.pdf", "summary": "先週はAI関連株が反発し、日経平均は週間+5.07％の60,482円、S&P500は+3.33％、ナスダックは+5.51％となった。日銀は政策金利を1.50％へ（賛成7・反対2、年3回は37年ぶり）、ECBも利上げした一方で英中銀は予想外の据え置きで、2027年は日米欧の利上げ到達点とAI投資の収益性・生産性向上への寄与が焦点とする。今週は23日の米PCEデフレーター（総合+3.7％・コア+3.3％予想）と25日の東京都区部CPI（コア+3.1％予想）に注目し、年末の流動性低下による相場変動拡大にも警戒する。次号は2027年1月5日号。", "themes": ["株式", "債券", "為替", "日本", "米国", "世界"]}, {"company": "楽天証券", "date": "2026-12-21", "frequency": "週次", "report_name": "投資weekly セクター・投資テーマ編", "summary": "マイクロンの2027年8月期1Qは売上高4.66倍・営業利益8.60倍と高水準だが、前四半期比では増収増益率が鈍化した。DRAMスポット価格は2026年11月にピークを付けて下落し、NANDウェハは同年3月ピークから8月以降大きく下落しており、中国の需給軟化が世界市場へ波及して大口価格の下落につながるかが懸念材料とする。マイクロンとキオクシアの目標株価を引き下げ、中長期投資ではメモリ株のポジション縮小検討を勧める。", "themes": ["株式", "日本", "米国"], "title": "メモリ株レポート：マイクロンの業績は高水準だが、四半期ごとの伸びが鈍化。マイクロン、キオクシアの目標株価を引き下げる。", "url": "https://media.rakuten-sec.net/articles/-/54378?category=imanaka-weekly"}, {"company": "第一ライフ資産運用経済研究所", "report_name": "金融市場レポート", "frequency": "日次", "title": "またしても2名が反対票（12月日銀金融政策決定会合）（藤代宏一）", "date": "2026-12-18", "url": "https://www.dlri.co.jp/report/macro/684682.html", "summary": "日銀は12月会合で政策金利を1.50％へ引き上げ（9月以来3カ月ぶり）、浅田・佐藤両委員が累積的な影響の見極めを理由に反対票を投じた。両名は次回以降も反対する可能性が高い一方、2027年7月に任期満了となる高田・田村両委員の後任は中立的・タカ派寄りとみられ、反対票が2票を超える可能性は低いとする。先行き12カ月の見通しは日経平均72,000円程度、ドル円155円程度、日銀は2028年3月までに2.25％（修正検討中）、FRBは1月にFF金利上限4.50％へ利上げ。", "themes": ["株式", "債券", "為替", "日本", "米国"]}, {"company": "野村アセットマネジメント", "date": "2026-12-16", "frequency": "週次", "report_name": "鈴木皓太のエコシルPLUS", "summary": "AI投資減速懸念で日米株は不安定だが、韓国の半導体輸出額は過去最高水準で、WSTSの12月更新見通しでも2027年の世界半導体市場は前年比+44.1％増と需要拡大が見込まれる。米下院民主党の「First 100 Days Agenda」にデータセンターへの言及はなく、規制実現には大統領拒否権などのハードルもあるため、政策要因で建設が大きく減速するリスクは高くないとみる。不安心理が先行する局面だが、データと企業業績の「事実」が積み上がれば不安は後退し株価持ち直しが期待できるとする。", "themes": ["株式", "日本", "米国"], "title": "半導体不安くすぶる中、「事実」を見極める", "url": "https://www.nomura-am.co.jp/market/marketcomment/20261216_AI.pdf"}, {"company": "ピクテ・ジャパン", "report_name": "グローバル・マクロ・ウィークリー", "frequency": "週次", "title": "グローバル・マクロ・ウィークリー・レポート（12月第2週）", "date": "2026-12-15", "url": "https://www.pictet.co.jp/investment-information/market/global-market-watch/other_asset_class/other/GMW-20261215.html", "summary": "12月FOMCでFRBは全会一致で0.25%利上げしFF金利を4.00〜4.25%へ。SEPでは2027年のFF金利見通し中央値が従来比+0.5ptの4.6%（同年2回の利上げ示唆）に上方修正されたが、ピクテは1月FOMCでの最後の0.25%利上げ（4.25〜4.50%）後は様子見、2027年後半に中立方向へ転換と予想。11月米CPIは前年比3.7%・コア2.9%で横ばいも、賃料除くコアサービスは同3.9%に加速しており、インフレがFRB目標2%近辺へ収束するのは2027年後半の見通し。ドイツ10月鉱工業生産は前月比2.8%減と軟調だが、財政政策に支えられた製造業の緩やかな回復という見方は維持。", "themes": ["債券", "米国", "世界"]}, {"company": "日本総合研究所", "date": "2026-12-15", "frequency": "月次", "report_name": "為替相場展望", "summary": "ドル円は当面、FRBが日銀を上回るペースで利上げし米日金利差が拡大するため円安値圏で推移（期中平均見通し：2026年10～12月159円、2027年1～3月161円）し、来春以降はFRB据え置き・日銀の四半期に一度の利上げ継続で金利差が縮小し緩やかな円高へ（同4～6月160円、7～9月159円）。ユーロドルはECB据え置き・FRB利上げ継続で緩やかなユーロ安が続き、期中平均は1.10ドルから1.09ドルへ。トピックでは、積み上がった投機筋の円買いポジションの巻き戻しで円安が加速するリスクも指摘。", "themes": ["為替", "日本", "米国", "世界"], "title": "為替相場展望2026年12月号：◆ドル円：来春以降、緩やかな円高へ◆ユーロ：対ドルは緩やかなユーロ安へ", "url": "https://www.jri.co.jp/file/report/exchange/pdf/17191.pdf"}, {"company": "シュローダー", "date": "2026-12-04", "frequency": "月次", "report_name": "グローバル市場見通し", "summary": "株式は強気維持（米国・欧州・新興国が強気、日本は中立、アジア除く日本は中立へ引き下げ）。国債は中立維持だが米国は弱気へ引き下げ・欧州は強気へ引き上げ、社債はAI関連の起債増加と資金調達圧力を理由に弱気維持、コモディティはエネルギー価格下落見込みで中立へ引き下げ。通貨は米ドルを強気へ引き上げ、ユーロは弱気へ引き下げ、日本円は割安感と日銀引き締めを背景に強気維持。", "themes": ["株式", "債券", "為替", "日本", "米国", "世界"], "title": "世界市場見通し：強気の見方を維持（2026年11月作成・12月4日配信）", "url": "https://info.monex.co.jp/schroders/202611.html"}, {"company": "アセットマネジメントOne", "report_name": "マーケット・インサイト", "frequency": "月次", "title": "マーケット・インサイト 2026／12月号", "date": "2026-12-02", "url": "https://www.am-one.co.jp/pdf/report_insight/16/261202_MarketInsight.pdf", "summary": "AI・半導体関連株を中心に調整色が強まり、日本株の予想PERは14倍を割り込む一方、予想ROEは12％超でPBR1.7倍はROE対比の適正水準（2倍程度、PER16倍台）を下回ると指摘。米州知事選でデータセンター規制強化がAI投資の回収期間を延ばすリスクも取り上げ、FRB・日銀・ECBはいずれも12月に利上げとの見通し（日銀は2027年3月も）。", "themes": ["株式", "債券", "為替", "日本", "米国", "世界"]}, {"company": "三菱UFJアセットマネジメント", "date": "2026-12-01", "frequency": "月次", "report_name": "INVESTMENT STRATEGY MONTHLY", "summary": "11月PMI速報は米国54.6・ユーロ圏51.7・日本51.5と50超を維持するが米日は低下が続き、インフレ鈍化の兆しと景気・雇用減速リスクへの配慮が同時に必要な局面とみる。実質GDP見通しは2027年が日本+0.8％・米国+2.2％・ユーロ圏+1.1％。6カ月後見通しは日経平均63,500～69,500円（直近60,071円）、S&P500 7,600～8,400、ドル円151～169円、10年国債利回りは日本2.6～3.4％・米国4.6～5.6％。", "themes": ["株式", "債券", "為替", "日本", "米国", "世界"], "title": "INVESTMENT STRATEGY MONTHLY＜投資戦略マンスリー＞｜2026年12月号", "url": "https://www.am.mufg.jp/report/strategy/monthly_2612.pdf"}, {"company": "大和アセットマネジメント", "report_name": "ウォルター・スコット優良成長企業ファンド（資産成長型）マンスリーレポート", "frequency": "月次", "title": "ウォルター・スコット優良成長企業ファンド（資産成長型）Monthly Fund Report（基準日2026年11月30日）", "date": "2026-11-30", "url": "https://www.daiwa-am.co.jp/funds/detail/3452/detail_top.html", "summary": "基準価額18,980円、純資産142億円。騰落率は1カ月-0.4%（参考指数MSCIワールド円換算-3.9%）、3カ月-1.7%、6カ月+3.0%、1年+8.4%。組入上位はマイクロソフト4.5%、アマゾン4.0%、AIA3.7%。11月は保有株式の下落で基準価額が下落し、エヌビディアが軟調だった一方、エドワーズ・ライフサイエンスは上昇。今後はAIを重要な長期成長機会と捉え、バリュエーションに留意しながら優良成長企業をバランスよく保有する方針。", "themes": ["株式", "世界"]}, {"company": "大和総研", "report_name": "主要国経済Outlook", "frequency": "月次", "title": "主要国経済Outlook 2026年12月号（No.481）", "date": "2026-11-26", "url": "https://www.dir.co.jp/report/research/economics/outlook/20261126_026215.html", "summary": "日本は2026年7-9月期実質GDPが前期比年率▲0.1％と4四半期ぶりのマイナスも、10-12月期は同＋0.5％、2027年度にかけて1％弱の緩やかな拡大が続く見通しで、物価高と米AI投資減速に警戒。2026年の実質GDPは米国＋2.4％、ユーロ圏＋1.1％、中国＋4.6％、2027年はそれぞれ＋2.2％、＋1.2％、＋4.4％と予測。", "themes": ["日本", "米国", "世界"]}, {"company": "JPモルガン・アセット・マネジメント", "report_name": "Guide to the Markets Japan", "frequency": "四半期", "title": "Guide to the Markets Japan 4Q 2026", "date": null, "date_note": "2026年9月30日時点のデータによる2026年10-12月期版。発行日そのものはPDF内に明記なし", "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/market-insights/guide-to-the-markets/guide-to-the-markets-jp.pdf", "summary": "米国は長期金利5％前後・S&P500高値圏の中での企業業績とAI関連株、日本は脱デフレとガバナンス改革でROEが2026年に10％の壁を超える見込みであること、高市政権の成長戦略と長期金利3％程度の関係などを図表で解説。債券の投資機会、為替バリュエーションと円需給、ゴールド・原油まで全55スライドの図表集。", "themes": ["株式", "債券", "為替", "日本", "米国", "世界"]}]};
+var THEMES = ["株式","債券","為替","日本","米国","世界"];
+var WEEK = ["日","月","火","水","木","金","土"];
+
+var reports = DATA.reports.slice();
+function byDateDesc(a,b){
+  if(!a.date && !b.date) return 0;
+  if(!a.date) return 1;
+  if(!b.date) return -1;
+  return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0);
+}
+reports.sort(byDateDesc);
+
+var state = { theme:"", company:"", q:"" };
+
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function fmtDate(iso){
+  var p = iso.split("-"), d = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
+  return { main:(+p[1]) + "/" + (+p[2]), sub:"（" + WEEK[d.getUTCDay()] + "）", year:p[0] };
+}
+function agoText(iso){
+  var a = DATA.asof.split("-"), b = iso.split("-");
+  var diff = Math.round((Date.UTC(+a[0],+a[1]-1,+a[2]) - Date.UTC(+b[0],+b[1]-1,+b[2])) / 86400000);
+  if(diff <= 0) return "本日発行";
+  if(diff === 1) return "昨日発行";
+  if(diff < 30) return diff + "日前";
+  return Math.floor(diff/30) + "か月前";
+}
+
+/* ---- header ---- */
+(function(){
+  var f = fmtDate(DATA.asof);
+  document.getElementById("asof").textContent =
+    "データ時点：" + f.year + "年" + f.main.replace("/", "月") + "日" + f.sub;
+  var counts = { "日次":0, "週次":0, "月次":0 };
+  reports.forEach(function(r){
+    counts[(r.frequency === "日次" || r.frequency === "週次") ? r.frequency : "月次"]++;
+  });
+  document.getElementById("stats").innerHTML =
+    '<span class="stat"><b>' + reports.length + '</b>本</span>' +
+    '<span class="stat">日次 <b>' + counts["日次"] + '</b></span>' +
+    '<span class="stat">週次 <b>' + counts["週次"] + '</b></span>' +
+    '<span class="stat">月次・見通し <b>' + counts["月次"] + '</b></span>';
+})();
+
+/* ---- filter controls ---- */
+var themeRow = document.getElementById("themeRow");
+function themeChip(label, value){
+  var n = value ? reports.filter(function(r){ return r.themes.indexOf(value) >= 0; }).length : reports.length;
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.dataset.theme = value;
+  b.setAttribute("aria-pressed", value === state.theme ? "true" : "false");
+  b.innerHTML = esc(label) + ' <span class="n">' + n + "</span>";
+  b.addEventListener("click", function(){ state.theme = value; render(); });
+  themeRow.appendChild(b);
+}
+themeChip("すべて", "");
+THEMES.forEach(function(t){ themeChip(t, t); });
+
+var companySel = document.getElementById("companySel");
+(function(){
+  var names = [];
+  reports.forEach(function(r){ if(names.indexOf(r.company) < 0) names.push(r.company); });
+  names.sort(function(a,b){ return a.localeCompare(b, "ja"); });
+  var html = '<option value="">すべての会社（' + names.length + '社・機関）</option>';
+  names.forEach(function(n){ html += '<option value="' + esc(n) + '">' + esc(n) + "</option>"; });
+  companySel.innerHTML = html;
+})();
+companySel.addEventListener("change", function(){ state.company = companySel.value; render(); });
+
+var qInput = document.getElementById("q");
+qInput.addEventListener("input", function(){ state.q = qInput.value.trim(); render(); });
+
+
+var clearBtn = document.getElementById("clearBtn");
+clearBtn.addEventListener("click", function(){
+  state = { theme:"", company:"", q:"" };
+  companySel.value = ""; qInput.value = "";
+  render();
+});
+
+/* ---- rendering ---- */
+function matches(r){
+  if(state.theme && r.themes.indexOf(state.theme) < 0) return false;
+  if(state.company && r.company !== state.company) return false;
+  if(state.q){
+    var hay = r.company + r.report_name + r.title + r.summary + r.themes.join("");
+    if(hay.indexOf(state.q) < 0) return false;
+  }
+  return true;
+}
+
+function cardHtml(r){
+  var dateHtml;
+  if(r.date){
+    var f = fmtDate(r.date);
+    dateHtml = '<div class="d">' + f.main + "<small>" + f.sub + "</small></div>" +
+               '<div class="ago">' + f.year + "年・" + agoText(r.date) + "</div>";
+  } else {
+    dateHtml = '<div class="nodate">発行日<br>未確認</div>';
+  }
+  var tags = r.themes.map(function(t){
+    return '<button type="button" class="tag" data-tag="' + esc(t) + '">' + esc(t) + "</button>";
+  }).join("");
+  return '<article class="card">' +
+    '<div class="datecol">' + dateHtml +
+      '<span class="freq">' + esc(r.frequency) + "</span></div>" +
+    "<div>" +
+      '<div class="meta"><span class="company">' + esc(r.company) + "</span>" +
+        "<span>" + esc(r.report_name) + "</span></div>" +
+      '<h3 class="title"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + "</a></h3>" +
+      '<p class="summary">' + esc(r.summary) + "</p>" +
+      (r.date_note ? '<p class="datenote">※ ' + esc(r.date_note) + "</p>" : "") +
+      '<div class="cardfoot">' + tags +
+        '<a class="readlink" href="' + esc(r.url) + '" target="_blank" rel="noopener">元レポートを読む ↗</a>' +
+      "</div>" +
+    "</div></article>";
+}
+
+function render(){
+  var chips = themeRow.querySelectorAll(".chip");
+  chips.forEach(function(c){
+    c.setAttribute("aria-pressed", c.dataset.theme === state.theme ? "true" : "false");
+  });
+  var visible = reports.filter(matches);
+  document.getElementById("main").innerHTML = visible.map(cardHtml).join("");
+  document.getElementById("empty").hidden = visible.length > 0;
+
+  var filtering = state.theme || state.company || state.q;
+  clearBtn.hidden = !filtering;
+  var parts = [];
+  if(state.theme) parts.push("テーマ「" + state.theme + "」");
+  if(state.company) parts.push(state.company);
+  if(state.q) parts.push("「" + state.q + "」");
+  document.getElementById("resultLine").innerHTML = filtering
+    ? esc(parts.join(" ＋ ")) + " で <b>" + visible.length + "本</b> / 全" + reports.length + "本"
+    : "全<b>" + reports.length + "本</b>を表示中（新しい順）";
+
+  document.querySelectorAll(".tag").forEach(function(t){
+    t.addEventListener("click", function(){
+      state.theme = t.dataset.tag;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+}
+render();
+</script>
+</body>
+</html>
