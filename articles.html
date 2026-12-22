@@ -154,14 +154,18 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:v
  padding:8px 13px;border-radius:999px;border:1px solid #e0cf9f;background:#fffaf0;line-height:1}
 .mp-nav .mp-tab[aria-current="page"]{background:#3a2a18;color:#f7f0e1;border-color:#3a2a18}
 .overlay{z-index:2000 !important}
-@media (max-width:560px){
+@media (max-device-width:760px){
+ .tiles{grid-template-columns:repeat(2,1fr) !important}
+ .wrap{max-width:none !important}
+}
+@media (max-width:560px), (max-device-width:560px){
  .mp-nav{padding:8px 10px}
  .mp-nav .mp-row{flex-wrap:wrap;gap:6px}
  .mp-nav .mp-home{font-size:16px}
  .mp-nav .mp-tabs{margin-left:0;width:100%}
  .mp-nav .mp-tab{flex:1;text-align:center;padding:9px 4px;font-size:13.5px}
 }
-@media (min-width:1000px) and (pointer:fine){
+@media (min-width:1000px) and (min-device-width:1000px){
  .mp-nav .mp-row{max-width:1180px}
  .wrap{max-width:1180px !important}
  #topic-list,#hokkaido-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
