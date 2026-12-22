@@ -305,7 +305,8 @@ body.compare-on .sheet{padding-bottom:calc(96px + max(env(safe-area-inset-bottom
 .mp-nav .mp-tab{white-space:nowrap;text-decoration:none;color:#5b4630;font-size:14px;font-weight:700;
  padding:8px 13px;border-radius:999px;border:1px solid #e0cf9f;background:#fffaf0;line-height:1}
 .mp-nav .mp-tab[aria-current="page"]{background:#3a2a18;color:#f7f0e1;border-color:#3a2a18}
-.overlay{z-index:2000 !important}
+.overlay,.backdrop{z-index:2000 !important}
+.compare-bar{z-index:2100 !important}
 @media (max-device-width:760px){
  .tiles{grid-template-columns:repeat(2,1fr) !important}
  .wrap{max-width:none !important}
@@ -334,7 +335,7 @@ html.mp-phone .mp-nav .mp-tab{flex:1;text-align:center}
 html.mp-phone .row{grid-template-columns:minmax(0,1fr) 150px !important;grid-template-areas:"main nums" "main spark" !important}
 html.mp-phone .spark-cell{justify-self:end}
 html.mp-phone .sheet{max-width:none !important;width:100% !important;max-height:100dvh !important;height:100dvh;border-radius:0 !important}
-html.mp-phone .overlay{padding:0 !important;align-items:stretch !important}
+html.mp-phone .overlay,html.mp-phone .backdrop{padding:0 !important;align-items:stretch !important}
 html.mp-phone .sheet svg{max-width:100% !important;height:auto}
 html.mp-phone .spark{width:150px !important;height:34px !important}
 html.mp-phone .card{grid-template-columns:1fr !important}
