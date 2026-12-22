@@ -157,7 +157,7 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:v
 @media (max-width:560px){.mp-page-icon{width:30px;height:30px;vertical-align:-7px}.mp-page-head{font-size:20px}}
 .overlay,.backdrop{z-index:2000 !important}
 .compare-bar{z-index:2100 !important}
-@media (max-device-width:760px){
+@media (max-device-width:699px){
  .tiles{grid-template-columns:repeat(2,1fr) !important}
  .wrap{max-width:none !important}
 }
@@ -171,6 +171,24 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:v
 @media (min-width:1000px) and (min-device-width:1000px){
  .mp-nav .mp-row{max-width:1180px}
  .wrap{max-width:1180px !important}
+ #topic-list,#hokkaido-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+ div[data-group-cards]{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+ div[data-group-cards] .card{margin:0 !important;width:auto;max-width:none}
+}
+/* タブレット幅（デスクトップサイト表示含む）: スマホ扱いにせず、
+   横幅を活かして読みやすくする。device-width 700〜1024 がタブレット、
+   スマホ（device<700）のデスクトップ表示には効かせない */
+@media (min-width:700px) and (min-device-width:700px) and (max-device-width:1024px){
+ .mp-nav{padding:12px 18px}
+ .mp-nav .mp-row{max-width:1120px;gap:14px}
+ .mp-nav .mp-home{font-size:18px}
+ .mp-nav .mp-tabs{gap:8px}
+ .mp-nav .mp-tab{font-size:15px;padding:10px 16px}
+ .mp-page-head{max-width:1120px;font-size:26px;margin-top:18px}
+ .wrap{max-width:1120px !important;padding-left:22px !important;padding-right:22px !important}
+ .tiles{grid-template-columns:repeat(4,1fr) !important}
+}
+@media (min-width:900px) and (min-device-width:700px) and (max-device-width:1024px){
  #topic-list,#hokkaido-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
  div[data-group-cards]{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
  div[data-group-cards] .card{margin:0 !important;width:auto;max-width:none}
@@ -196,7 +214,7 @@ html.mp-phone .card{grid-template-columns:1fr !important}
  .mp-nav .mp-tab[aria-current="page"]{background:#d9a441;color:#241a10;border-color:#d9a441}
 }
 </style>
-<script>(function(){var sw=Math.min(screen.width,screen.height);if(sw<760&&('ontouchstart'in window||navigator.maxTouchPoints>0)){document.documentElement.classList.add('mp-phone');if(window.innerWidth>760)document.documentElement.style.zoom=(window.innerWidth/430);}})();</script><script>try{var r=JSON.parse(localStorage.getItem('mp-read')||'{}');r['articles']='2026-12-22';localStorage.setItem('mp-read',JSON.stringify(r));}catch(e){}</script><nav class="mp-nav" aria-label="12月22日(火)マーケット情報"><div class="mp-row"><a class="mp-home" href="index.html">12月22日(火)マーケット情報</a><div class="mp-tabs"><a class="mp-tab" href="economy.html">経済ニュース</a><a class="mp-tab" href="articles.html" aria-current="page">記事一覧</a><a class="mp-tab" href="funds.html">基準価額</a><a class="mp-tab" href="reports.html">レポート</a><a class="mp-tab" href="calendar.html">カレンダー</a></div></div></nav>
+<script>(function(){var sw=Math.min(screen.width,screen.height);if(sw<700&&('ontouchstart'in window||navigator.maxTouchPoints>0)){document.documentElement.classList.add('mp-phone');if(window.innerWidth>760)document.documentElement.style.zoom=(window.innerWidth/430);}})();</script><script>try{var r=JSON.parse(localStorage.getItem('mp-read')||'{}');r['articles']='2026-12-22';localStorage.setItem('mp-read',JSON.stringify(r));}catch(e){}</script><nav class="mp-nav" aria-label="12月22日(火)マーケット情報"><div class="mp-row"><a class="mp-home" href="index.html">12月22日(火)マーケット情報</a><div class="mp-tabs"><a class="mp-tab" href="economy.html">経済ニュース</a><a class="mp-tab" href="articles.html" aria-current="page">記事一覧</a><a class="mp-tab" href="funds.html">基準価額</a><a class="mp-tab" href="reports.html">レポート</a><a class="mp-tab" href="calendar.html">カレンダー</a></div></div></nav>
 <div class="mp-page-head"><svg class="mp-page-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="#dceef7" stroke="#8a5a12" stroke-width="2.5"/><path d="M7 21h28M21 7c4 4 4 24 0 28M21 7c-4 4-4 24 0 28" fill="none" stroke="#8a5a12" stroke-width="1.8"/><circle cx="33" cy="33" r="8" fill="#fffaf0" stroke="#b4232a" stroke-width="2.8"/><path d="M39 39l6 6" stroke="#b4232a" stroke-width="3.5" stroke-linecap="round"/></svg>ロイター・Bloomberg記事一覧</div>
 
 
