@@ -173,6 +173,15 @@
  .mp-nav .mp-tabs{margin-left:0;width:100%}
  .mp-nav .mp-tab{flex:1;text-align:center;padding:9px 4px;font-size:13.5px}
 }
+@media (min-width:1000px){
+ .mp-nav .mp-row{max-width:1180px}
+ .wrap{max-width:1180px !important}
+ section[aria-labelledby="topics-h"],section[aria-labelledby="hokkaido-h"]{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+ section[aria-labelledby="topics-h"]>h2,section[aria-labelledby="hokkaido-h"]>h2,
+ section[aria-labelledby="topics-h"]>p,section[aria-labelledby="hokkaido-h"]>p{grid-column:1 / -1}
+ div[data-group-cards]{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+ div[data-group-cards] .card{margin:0 !important}
+}
 @media (prefers-color-scheme:dark){
  .mp-nav{background:#241a10;color:#f3e7cf;border-bottom-color:#d9a441}
  .mp-nav .mp-home{color:#f3e7cf}
