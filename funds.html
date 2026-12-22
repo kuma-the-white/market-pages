@@ -346,7 +346,7 @@ html.mp-phone .card{grid-template-columns:1fr !important}
  .mp-nav .mp-tab[aria-current="page"]{background:#d9a441;color:#241a10;border-color:#d9a441}
 }
 </style>
-<script>(function(){var sw=Math.min(screen.width,screen.height);if(sw<760&&('ontouchstart'in window||navigator.maxTouchPoints>0)){document.documentElement.classList.add('mp-phone');if(window.innerWidth>760)document.documentElement.style.zoom=(window.innerWidth/430);}})();</script><script>try{var r=JSON.parse(localStorage.getItem('mp-read')||'{}');r['funds']='2026-12-22';localStorage.setItem('mp-read',JSON.stringify(r));}catch(e){}</script><nav class="mp-nav" aria-label="マーケット朝刊"><div class="mp-row"><a class="mp-home" href="index.html"><span class="mp-mark"></span>マーケット朝刊</a><div class="mp-tabs"><a class="mp-tab" href="economy.html">経済ニュース</a><a class="mp-tab" href="articles.html">記事一覧</a><a class="mp-tab" href="funds.html" aria-current="page">基準価額</a><a class="mp-tab" href="reports.html">レポート</a></div></div></nav>
+<script>(function(){var sw=Math.min(screen.width,screen.height);if(sw<760&&('ontouchstart'in window||navigator.maxTouchPoints>0)){document.documentElement.classList.add('mp-phone');if(window.innerWidth>760)document.documentElement.style.zoom=(window.innerWidth/430);}})();</script><script>try{var r=JSON.parse(localStorage.getItem('mp-read')||'{}');r['funds']='2026-12-22';localStorage.setItem('mp-read',JSON.stringify(r));}catch(e){}</script><nav class="mp-nav" aria-label="12月22日(火)朝刊"><div class="mp-row"><a class="mp-home" href="index.html"><span class="mp-mark"></span>12月22日(火)朝刊</a><div class="mp-tabs"><a class="mp-tab" href="economy.html">経済ニュース</a><a class="mp-tab" href="articles.html">記事一覧</a><a class="mp-tab" href="funds.html" aria-current="page">基準価額</a><a class="mp-tab" href="reports.html">レポート</a></div></div></nav>
 
 <div class="wrap">
   <p class="meta" id="meta"></p>
@@ -1608,6 +1608,72 @@ function drawCmpChart(){
 }
 
 window.addEventListener('resize',function(){if(document.getElementById('compareBackdrop').classList.contains('open'))drawCmpChart();else if(backdrop.classList.contains('open')&&curFund&&curFund.s&&curFund.s.length)drawChart();});
+</script>
+
+<style id="mp-funds-controls-fix">
+/* 基準価額一覧: 検索・絞り込み欄(.controls)が sticky top:0 で、
+   タブ帯の下に潜り、スマホでは検索+チップ3段が画面の大きな割合を
+   占めていた(2026-12-22 レポート一覧と同じ問題)。タブ帯の高さ分
+   ずらし、スマホでは折りたたみ式のコンパクトなバーにする。 */
+.controls{top:var(--mp-nav-h,0px) !important;z-index:900 !important}
+.mp-controls-toggle{display:none}
+@media (max-width:760px), (max-device-width:760px){
+ .controls{padding:8px 0 !important}
+ .mp-controls-toggle{display:flex;align-items:center;gap:8px;width:100%;
+  min-height:40px;padding:8px 12px;border:1px solid var(--line,#c3cedb);
+  border-radius:10px;background:var(--card,#fff);font-weight:700;font-size:14px;
+  color:var(--ink,#16233c);cursor:pointer;font-family:inherit}
+ .mp-controls-toggle .mp-ct-state{margin-left:auto;font-size:12px;font-weight:700;
+  color:var(--accent,#1d5c4d)}
+ .mp-controls-toggle .mp-ct-arrow{transition:transform .15s}
+ .controls.mp-open .mp-controls-toggle .mp-ct-arrow{transform:rotate(180deg)}
+ .mp-controls-body{display:none}
+ .controls.mp-open .mp-controls-body{display:block;max-height:55dvh;overflow-y:auto;
+  padding:10px 2px 4px;-webkit-overflow-scrolling:touch}
+}
+html.mp-phone .controls{padding:8px 0 !important}
+html.mp-phone .mp-controls-toggle{display:flex;align-items:center;gap:8px;width:100%;
+ min-height:40px;padding:8px 12px;border:1px solid var(--line,#c3cedb);
+ border-radius:10px;background:var(--card,#fff);font-weight:700;font-size:14px;
+ color:var(--ink,#16233c);cursor:pointer;font-family:inherit}
+html.mp-phone .mp-controls-toggle .mp-ct-state{margin-left:auto;font-size:12px;
+ font-weight:700;color:var(--accent,#1d5c4d)}
+html.mp-phone .mp-controls-body{display:none}
+html.mp-phone .controls.mp-open .mp-controls-body{display:block;max-height:55dvh;
+ overflow-y:auto;padding:10px 2px 4px;-webkit-overflow-scrolling:touch}
+html.mp-phone .controls.mp-open .mp-controls-toggle .mp-ct-arrow{transform:rotate(180deg)}
+</style>
+<script>
+(function(){
+ function navH(){var n=document.querySelector('.mp-nav');
+  if(n)document.documentElement.style.setProperty('--mp-nav-h',n.offsetHeight+'px');}
+ function setup(){
+  navH();
+  var c=document.querySelector('.controls');
+  if(!c||c.querySelector('.mp-controls-toggle'))return;
+  var body=document.createElement('div');body.className='mp-controls-body';
+  while(c.firstChild)body.appendChild(c.firstChild);
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='mp-controls-toggle';
+  btn.setAttribute('aria-expanded','false');
+  btn.innerHTML='<span>検索・絞り込み</span><span class="mp-ct-state"></span><span class="mp-ct-arrow">▾</span>';
+  c.appendChild(btn);c.appendChild(body);
+  function syncState(){
+   var q=document.getElementById('search');
+   var active=q&&q.value.trim().length>0;
+   btn.querySelector('.mp-ct-state').textContent=active?'検索中':'';
+  }
+  btn.addEventListener('click',function(){
+   var open=c.classList.toggle('mp-open');
+   btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  c.addEventListener('input',syncState);
+  syncState();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);
+ else setup();
+ window.addEventListener('resize',navH);
+})();
 </script>
 </body>
 </html>
