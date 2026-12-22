@@ -430,5 +430,76 @@ function render(){
 }
 render();
 </script>
+
+<style id="mp-reports-filter-fix">
+/* レポート一覧: 絞り込み欄(.filters)が sticky で常時追従し、スマホでは
+   頻度/テーマ/会社/検索/件数が縦積みになって画面半分を占めていた。
+   スマホでは折りたたみ式のコンパクトなバーにし、本文を主役にする。 */
+.filters{top:var(--mp-nav-h,0px) !important;z-index:900 !important}
+.mp-filter-toggle{display:none}
+@media (max-width:760px), (max-device-width:760px){
+ .filters{padding:8px 0 !important}
+ .mp-filter-toggle{display:flex;align-items:center;gap:8px;width:100%;
+  min-height:40px;padding:8px 12px;border:1px solid var(--line2,#c3cedb);
+  border-radius:10px;background:var(--surface,#fff);font-weight:700;font-size:14px;
+  color:var(--ink,#16233c);cursor:pointer}
+ .mp-filter-toggle .mp-ft-state{margin-left:auto;font-size:12px;font-weight:700;
+  color:var(--accent,#0e6e8c)}
+ .mp-filter-toggle .mp-ft-arrow{transition:transform .15s}
+ .filters.mp-open .mp-filter-toggle .mp-ft-arrow{transform:rotate(180deg)}
+ .mp-filter-body{display:none}
+ .filters.mp-open .mp-filter-body{display:block;max-height:55dvh;overflow-y:auto;
+  padding:10px 2px 4px;-webkit-overflow-scrolling:touch}
+ .filters .resultline{margin-top:6px !important}
+}
+html.mp-phone .filters{padding:8px 0 !important}
+html.mp-phone .mp-filter-toggle{display:flex;align-items:center;gap:8px;width:100%;
+ min-height:40px;padding:8px 12px;border:1px solid var(--line2,#c3cedb);
+ border-radius:10px;background:var(--surface,#fff);font-weight:700;font-size:14px;
+ color:var(--ink,#16233c);cursor:pointer}
+html.mp-phone .mp-filter-toggle .mp-ft-state{margin-left:auto;font-size:12px;
+ font-weight:700;color:var(--accent,#0e6e8c)}
+html.mp-phone .mp-filter-body{display:none}
+html.mp-phone .filters.mp-open .mp-filter-body{display:block;max-height:55dvh;
+ overflow-y:auto;padding:10px 2px 4px;-webkit-overflow-scrolling:touch}
+html.mp-phone .filters.mp-open .mp-filter-toggle .mp-ft-arrow{transform:rotate(180deg)}
+</style>
+<script>
+(function(){
+ function navH(){var n=document.querySelector('.mp-nav');
+  if(n)document.documentElement.style.setProperty('--mp-nav-h',n.offsetHeight+'px');}
+ function setup(){
+  navH();
+  var f=document.querySelector('.filters');
+  if(!f||f.querySelector('.mp-filter-toggle'))return;
+  var rows=f.querySelectorAll('.frow');
+  if(!rows.length)return;
+  var body=document.createElement('div');body.className='mp-filter-body';
+  rows.forEach(function(r){body.appendChild(r);});
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='mp-filter-toggle';
+  btn.setAttribute('aria-expanded','false');
+  btn.innerHTML='<span>絞り込み</span><span class="mp-ft-state"></span><span class="mp-ft-arrow">▾</span>';
+  f.insertBefore(body,f.firstChild);
+  f.insertBefore(btn,body);
+  function syncState(){
+   var clear=document.getElementById('clearBtn');
+   var active=clear&&!clear.hidden;
+   btn.querySelector('.mp-ft-state').textContent=active?'適用中':'';
+  }
+  btn.addEventListener('click',function(){
+   var open=f.classList.toggle('mp-open');
+   btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  f.addEventListener('click',syncState);
+  f.addEventListener('change',syncState);
+  f.addEventListener('input',syncState);
+  syncState();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);
+ else setup();
+ window.addEventListener('resize',navH);
+})();
+</script>
 </body>
 </html>
