@@ -198,6 +198,17 @@ html,body{overscroll-behavior-y:auto}
 .mp-page-head{display:flex;align-items:center;gap:2px;max-width:1100px;margin:14px auto 4px;padding:0 16px;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-size:24px;font-weight:900;color:#3a2a18}
 @media (prefers-color-scheme:dark){.mp-page-head{color:#f3e7cf}}
 @media (max-width:560px){.mp-page-icon{width:30px;height:30px;vertical-align:-7px}.mp-page-head{font-size:20px}}
+/* 使い方と更新時刻（2026-12-23 本人指示。職場全員が見る前提で、
+   初めて見る人でも迷わないよう各ページ上部に小さく出す） */
+.mp-info{width:min(1100px,calc(100% - 32px));margin:10px auto 2px;padding:7px 14px;box-sizing:border-box;
+ font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+ font-size:13px;line-height:1.55;color:#7a6547;background:rgba(217,164,65,.12);
+ border:1px solid #e3d3ab;border-radius:12px}
+.mp-info strong{color:#3a2a18}
+.mp-info .mp-info-sep{margin:0 6px;opacity:.55}
+@media (prefers-color-scheme:dark){.mp-info{color:#c2ab7f;background:rgba(217,164,65,.10);border-color:#4a3a20}.mp-info strong{color:#f3e7cf}}
+@media (max-width:560px){.mp-info{width:calc(100% - 24px);margin:8px auto 2px;padding:6px 10px;font-size:12.5px}}
+@media (min-width:1000px) and (min-device-width:1000px){.mp-info{width:min(1180px,calc(100% - 32px))}}
 .overlay,.backdrop{z-index:2000 !important}
 .compare-bar{z-index:2100 !important}
 @media (max-device-width:699px){
@@ -287,6 +298,8 @@ html.mp-phone .card{grid-template-columns:1fr !important}
 }
 </style>
 <script>(function(){var sw=Math.min(screen.width,screen.height);var touch=('ontouchstart'in window||navigator.maxTouchPoints>0);if(sw<700&&touch){document.documentElement.classList.add('mp-phone');if(window.innerWidth>760)document.documentElement.style.zoom=(window.innerWidth/430);}else if(sw>=700&&touch){document.documentElement.classList.add('mp-tablet');}})();</script><script>try{var r=JSON.parse(localStorage.getItem('mp-read')||'{}');r['economy']='2026-12-22';localStorage.setItem('mp-read',JSON.stringify(r));}catch(e){}</script><nav class="mp-nav" aria-label="12月22日(火)マーケット情報"><div class="mp-row"><a class="mp-home" href="index.html">12月22日(火)マーケット情報</a><div class="mp-tabs"><a class="mp-tab" href="economy.html" aria-current="page">経済ニュース</a><a class="mp-tab" href="articles.html">記事一覧</a><a class="mp-tab" href="funds.html">基準価額</a><a class="mp-tab" href="reports.html">レポート</a><a class="mp-tab" href="calendar.html">カレンダー</a></div></div></nav>
+<p class="mp-info"><strong>2026年12月22日分</strong><span class="mp-info-sep">｜</span>サイト更新 12月23日00:33<span class="mp-info-sep">｜</span>指標タイルをタップすると推移グラフが出ます。グラフに触れると日付と数値が分かります。</p>
+
 
 <div class="wrap">
 <header>
