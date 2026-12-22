@@ -42,6 +42,9 @@ main{display:flex;flex-direction:column;gap:12px;flex:1}
 .card-title{font-size:20px;font-weight:800;line-height:1.25}
 .card-desc{font-size:13.5px;color:var(--muted);line-height:1.45}
 .card-meta{font-size:12.5px;font-weight:700;color:var(--accent);margin-top:2px}
+.new-badge{display:inline-block;vertical-align:2px;margin-left:8px;padding:2px 8px;border-radius:999px;background:#b4232a;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em}
+.card.stale{opacity:.72}
+.card.stale .card-meta{color:var(--muted)}
 .chev{align-self:center;font-size:26px;color:var(--muted);padding:0 14px 0 4px}
 .ext{display:flex;align-items:center;gap:10px;margin-top:12px;padding:13px 16px 13px 20px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--amber);border-radius:16px;box-shadow:var(--shadow)}
 .ext:active{transform:scale(.99)}
@@ -83,13 +86,13 @@ html.mp-phone .dateline{text-align:left}
   <header>
     <p class="kicker">MORNING MARKET PAGES</p>
     <h1>マーケット朝刊</h1>
-    <p class="dateline">2026年12月22日（火）<span class="upd">　20:09 更新</span></p>
+    <p class="dateline">2026年12月22日（火）<span class="upd">　20:42 更新</span></p>
   </header>
   <main>
       <a class="card" href="economy.html" style="--accent:#b4232a">
         <span class="bar" aria-hidden="true"></span>
         <span class="card-body">
-          <span class="card-title">経済ニュースまとめ</span>
+          <span class="card-title">経済ニュースまとめ<span class="new-badge">NEW</span></span>
           <span class="card-desc">日経・ロイター・Bloombergほか、朝の要点と市場指標39本</span>
           <span class="card-meta">2026年12月22日分</span>
         </span>
@@ -98,7 +101,7 @@ html.mp-phone .dateline{text-align:left}
       <a class="card" href="articles.html" style="--accent:#8a5a12">
         <span class="bar" aria-hidden="true"></span>
         <span class="card-body">
-          <span class="card-title">ロイター・Bloomberg記事一覧</span>
+          <span class="card-title">ロイター・Bloomberg記事一覧<span class="new-badge">NEW</span></span>
           <span class="card-desc">その朝の主要記事を、見出しと要約で一通り</span>
           <span class="card-meta">2026年12月22日分</span>
         </span>
@@ -107,7 +110,7 @@ html.mp-phone .dateline{text-align:left}
       <a class="card" href="funds.html" style="--accent:#1d5c4d">
         <span class="bar" aria-hidden="true"></span>
         <span class="card-body">
-          <span class="card-title">基準価額一覧</span>
+          <span class="card-title">基準価額一覧<span class="new-badge">NEW</span></span>
           <span class="card-desc">北洋銀行の窓口取扱41ファンド、ベンチマーク比較つき</span>
           <span class="card-meta">2026年12月22日更新</span>
         </span>
@@ -116,7 +119,7 @@ html.mp-phone .dateline{text-align:left}
       <a class="card" href="reports.html" style="--accent:#274b73">
         <span class="bar" aria-hidden="true"></span>
         <span class="card-body">
-          <span class="card-title">マーケットレポート一覧</span>
+          <span class="card-title">マーケットレポート一覧<span class="new-badge">NEW</span></span>
           <span class="card-desc">証券会社・アセット各社のレポート43本を横断</span>
           <span class="card-meta">2026年12月22日更新</span>
         </span>
