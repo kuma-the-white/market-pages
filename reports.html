@@ -157,6 +157,14 @@
  padding:10px 14px calc(10px);box-sizing:border-box;
  position:sticky;top:0;z-index:1000}
 .mp-nav *{box-sizing:border-box}
+/* 下スワイプ更新（pull-to-refresh）を全ページ・全端末で妨げない。
+   ページ自体も、絞り込み・ポップアップ等の内部スクロール領域も
+   overscroll を contain/none にせず、スクロール連鎖でページ先頭の
+   下スワイプ更新につながる形にする（2026-12-23 本人確認）。
+   グラフのスクラブ面（touch-action:none）だけは操作のため対象外。 */
+html,body{overscroll-behavior-y:auto}
+.mp-nav .mp-tabs,.mp-filter-body,.mp-controls-body,.sheet,.dialog,
+.chart-panel,.cal-modal,.cal-scroll{overscroll-behavior-y:auto}
 .mp-nav .mp-row{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto}
 .mp-nav .mp-home{font-weight:800;font-size:17px;color:#3a2a18;text-decoration:none;white-space:nowrap;
  display:flex;align-items:center;gap:7px;padding:6px 2px}
@@ -514,28 +522,38 @@ html.mp-phone .mp-filter-body{display:none}
 html.mp-phone .filters.mp-open .mp-filter-body{display:block;max-height:55dvh;
  overflow-y:auto;padding:10px 2px 4px;-webkit-overflow-scrolling:touch}
 html.mp-phone .filters.mp-open .mp-filter-toggle .mp-ft-arrow{transform:rotate(180deg)}
-/* タブレット（縦・横）: 絞り込みはスマホ向け折りたたみにせず展開表示し、
-   チップ・会社選択・検索のタッチ領域を大きくする（2026-12-22 本人指示）。
-   横向きでは頻度・テーマを横並びにして sticky 欄の高さを抑える。
-   スマホ（mp-phone）とパソコン（pointer:fine・1180px超）には効かせない。 */
-@media (min-width:700px) and (max-width:1180px) and (pointer:coarse){
- html:not(.mp-phone) .filters{padding:12px 0 10px !important}
- html:not(.mp-phone) .mp-filter-toggle{display:none !important}
- html:not(.mp-phone) .mp-filter-body{display:block !important;max-height:none;overflow:visible;padding:0}
- html:not(.mp-phone) .frow{gap:9px}
- html:not(.mp-phone) .frow + .frow{margin-top:9px}
- html:not(.mp-phone) .flabel{font-size:13px;min-width:3.6em}
- html:not(.mp-phone) .chip{min-height:40px;padding:8px 15px;font-size:14px}
- html:not(.mp-phone) select,html:not(.mp-phone) input[type="search"]{min-height:42px;font-size:15px}
- html:not(.mp-phone) select{flex:0 1 300px}
- html:not(.mp-phone) input[type="search"]{flex:1 1 220px}
- html:not(.mp-phone) .clearbtn{min-height:40px;font-size:14px}
- html:not(.mp-phone) .filters .resultline{margin-top:8px !important}
-}
-@media (min-width:900px) and (max-width:1180px) and (pointer:coarse){
- html:not(.mp-phone) .mp-filter-body{display:grid !important;grid-template-columns:1fr 1fr;gap:9px 28px;align-items:start}
- html:not(.mp-phone) .mp-filter-body .frow{margin-top:0}
- html:not(.mp-phone) .mp-filter-body .frow:last-child{grid-column:1 / -1}
+/* タブレット（縦・横）: 絞り込みは全部展開だと見にくいため、
+   スマホと同じ折りたたみ（タップで開く形）にする（2026-12-23 本人訂正）。
+   幅や pointer の判定で外れないよう mp-tablet クラスで効かせ、
+   開いたときはチップ・会社選択・検索のタッチ領域を大きくする。
+   横向きで開いたときは頻度・テーマを横並びにして高さを抑える。 */
+html.mp-tablet .filters{padding:10px 0 !important}
+html.mp-tablet .mp-filter-toggle{display:flex;align-items:center;gap:8px;width:100%;
+ min-height:46px;padding:10px 14px;border:1px solid var(--line2,#c3cedb);
+ border-radius:12px;background:var(--surface,#fff);font-weight:700;font-size:15px;
+ color:var(--ink,#16233c);cursor:pointer}
+html.mp-tablet .mp-filter-toggle .mp-ft-state{margin-left:auto;font-size:12.5px;
+ font-weight:700;color:var(--accent,#0e6e8c)}
+html.mp-tablet .mp-filter-toggle .mp-ft-arrow{transition:transform .15s}
+html.mp-tablet .filters.mp-open .mp-filter-toggle .mp-ft-arrow{transform:rotate(180deg)}
+html.mp-tablet .mp-filter-body{display:none}
+html.mp-tablet .filters.mp-open .mp-filter-body{display:block;max-height:60dvh;
+ overflow-y:auto;overscroll-behavior-y:auto;padding:12px 2px 6px;
+ -webkit-overflow-scrolling:touch}
+html.mp-tablet .frow{gap:9px}
+html.mp-tablet .frow + .frow{margin-top:10px}
+html.mp-tablet .flabel{font-size:13px;min-width:3.6em}
+html.mp-tablet .chip{min-height:42px;padding:8px 16px;font-size:14.5px}
+html.mp-tablet select,html.mp-tablet input[type="search"]{min-height:44px;font-size:15px}
+html.mp-tablet select{flex:0 1 320px}
+html.mp-tablet input[type="search"]{flex:1 1 240px}
+html.mp-tablet .clearbtn{min-height:42px;font-size:14px}
+html.mp-tablet .filters .resultline{margin-top:8px !important}
+@media (min-width:900px){
+ html.mp-tablet .filters.mp-open .mp-filter-body{display:grid;
+  grid-template-columns:1fr 1fr;gap:10px 28px;align-items:start}
+ html.mp-tablet .mp-filter-body .frow{margin-top:0}
+ html.mp-tablet .mp-filter-body .frow:last-child{grid-column:1 / -1}
 }
 </style>
 <script>

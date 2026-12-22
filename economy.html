@@ -178,6 +178,14 @@
  padding:10px 14px calc(10px);box-sizing:border-box;
  position:sticky;top:0;z-index:1000}
 .mp-nav *{box-sizing:border-box}
+/* 下スワイプ更新（pull-to-refresh）を全ページ・全端末で妨げない。
+   ページ自体も、絞り込み・ポップアップ等の内部スクロール領域も
+   overscroll を contain/none にせず、スクロール連鎖でページ先頭の
+   下スワイプ更新につながる形にする（2026-12-23 本人確認）。
+   グラフのスクラブ面（touch-action:none）だけは操作のため対象外。 */
+html,body{overscroll-behavior-y:auto}
+.mp-nav .mp-tabs,.mp-filter-body,.mp-controls-body,.sheet,.dialog,
+.chart-panel,.cal-modal,.cal-scroll{overscroll-behavior-y:auto}
 .mp-nav .mp-row{display:flex;align-items:center;gap:10px;max-width:1100px;margin:0 auto}
 .mp-nav .mp-home{font-weight:800;font-size:17px;color:#3a2a18;text-decoration:none;white-space:nowrap;
  display:flex;align-items:center;gap:7px;padding:6px 2px}
