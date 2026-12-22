@@ -514,6 +514,29 @@ html.mp-phone .mp-filter-body{display:none}
 html.mp-phone .filters.mp-open .mp-filter-body{display:block;max-height:55dvh;
  overflow-y:auto;padding:10px 2px 4px;-webkit-overflow-scrolling:touch}
 html.mp-phone .filters.mp-open .mp-filter-toggle .mp-ft-arrow{transform:rotate(180deg)}
+/* タブレット（縦・横）: 絞り込みはスマホ向け折りたたみにせず展開表示し、
+   チップ・会社選択・検索のタッチ領域を大きくする（2026-12-22 本人指示）。
+   横向きでは頻度・テーマを横並びにして sticky 欄の高さを抑える。
+   スマホ（mp-phone）とパソコン（pointer:fine・1180px超）には効かせない。 */
+@media (min-width:700px) and (max-width:1180px) and (pointer:coarse){
+ html:not(.mp-phone) .filters{padding:12px 0 10px !important}
+ html:not(.mp-phone) .mp-filter-toggle{display:none !important}
+ html:not(.mp-phone) .mp-filter-body{display:block !important;max-height:none;overflow:visible;padding:0}
+ html:not(.mp-phone) .frow{gap:9px}
+ html:not(.mp-phone) .frow + .frow{margin-top:9px}
+ html:not(.mp-phone) .flabel{font-size:13px;min-width:3.6em}
+ html:not(.mp-phone) .chip{min-height:40px;padding:8px 15px;font-size:14px}
+ html:not(.mp-phone) select,html:not(.mp-phone) input[type="search"]{min-height:42px;font-size:15px}
+ html:not(.mp-phone) select{flex:0 1 300px}
+ html:not(.mp-phone) input[type="search"]{flex:1 1 220px}
+ html:not(.mp-phone) .clearbtn{min-height:40px;font-size:14px}
+ html:not(.mp-phone) .filters .resultline{margin-top:8px !important}
+}
+@media (min-width:900px) and (max-width:1180px) and (pointer:coarse){
+ html:not(.mp-phone) .mp-filter-body{display:grid !important;grid-template-columns:1fr 1fr;gap:9px 28px;align-items:start}
+ html:not(.mp-phone) .mp-filter-body .frow{margin-top:0}
+ html:not(.mp-phone) .mp-filter-body .frow:last-child{grid-column:1 / -1}
+}
 </style>
 <script>
 (function(){
