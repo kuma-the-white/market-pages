@@ -207,6 +207,35 @@
  div[data-group-cards]{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
  div[data-group-cards] .card{margin:0 !important;width:auto;max-width:none}
 }
+/* タブレット縦・横（2026-12-22本人指示「タブレットは縦も横も見る」）。
+   mp-tablet は画面短辺700px以上のタッチ端末に付くクラスで、
+   スマホのデスクトップサイト表示やパソコンには効かない。
+   縦向き700〜899pxは1列で読みやすい行長に抑え、横向き900〜1180pxは2列。 */
+@media (min-width:700px) and (max-width:899px){
+ html.mp-tablet .mp-nav{padding:12px 18px}
+ html.mp-tablet .mp-nav .mp-row{max-width:860px;gap:14px}
+ html.mp-tablet .mp-nav .mp-home{font-size:18px}
+ html.mp-tablet .mp-nav .mp-tabs{gap:8px}
+ html.mp-tablet .mp-nav .mp-tab{font-size:15px;padding:10px 16px}
+ html.mp-tablet .mp-page-head{max-width:860px;font-size:26px;margin-top:18px}
+ html.mp-tablet .wrap{max-width:860px !important;padding-left:22px !important;padding-right:22px !important}
+ html.mp-tablet .tiles{grid-template-columns:repeat(3,1fr) !important}
+ html.mp-tablet #topic-list,html.mp-tablet #hokkaido-list{display:block;max-width:760px;margin-left:auto;margin-right:auto}
+ html.mp-tablet div[data-group-cards]{display:block;max-width:760px;margin-left:auto;margin-right:auto}
+}
+@media (min-width:900px) and (max-width:1180px){
+ html.mp-tablet .mp-nav{padding:12px 18px}
+ html.mp-tablet .mp-nav .mp-row{max-width:1120px;gap:14px}
+ html.mp-tablet .mp-nav .mp-home{font-size:18px}
+ html.mp-tablet .mp-nav .mp-tabs{gap:8px}
+ html.mp-tablet .mp-nav .mp-tab{font-size:15px;padding:10px 16px}
+ html.mp-tablet .mp-page-head{max-width:1120px;font-size:26px;margin-top:18px}
+ html.mp-tablet .wrap{max-width:1120px !important;padding-left:22px !important;padding-right:22px !important}
+ html.mp-tablet .tiles{grid-template-columns:repeat(5,1fr) !important}
+ html.mp-tablet #topic-list,html.mp-tablet #hokkaido-list{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+ html.mp-tablet div[data-group-cards]{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+ html.mp-tablet div[data-group-cards] .card{margin:0 !important;width:auto;max-width:none}
+}
 html.mp-phone .tiles{grid-template-columns:repeat(2,1fr) !important}
 html.mp-phone .wrap{max-width:none !important}
 html.mp-phone #topic-list,html.mp-phone #hokkaido-list{display:block !important}
@@ -228,7 +257,7 @@ html.mp-phone .card{grid-template-columns:1fr !important}
  .mp-nav .mp-tab[aria-current="page"]{background:#d9a441;color:#241a10;border-color:#d9a441}
 }
 </style>
-<script>(function(){var sw=Math.min(screen.width,screen.height);if(sw<700&&('ontouchstart'in window||navigator.maxTouchPoints>0)){document.documentElement.classList.add('mp-phone');if(window.innerWidth>760)document.documentElement.style.zoom=(window.innerWidth/430);}})();</script><script>try{var r=JSON.parse(localStorage.getItem('mp-read')||'{}');r['reports']='2026-12-22';localStorage.setItem('mp-read',JSON.stringify(r));}catch(e){}</script><nav class="mp-nav" aria-label="12月22日(火)マーケット情報"><div class="mp-row"><a class="mp-home" href="index.html">12月22日(火)マーケット情報</a><div class="mp-tabs"><a class="mp-tab" href="economy.html">経済ニュース</a><a class="mp-tab" href="articles.html">記事一覧</a><a class="mp-tab" href="funds.html">基準価額</a><a class="mp-tab" href="reports.html" aria-current="page">レポート</a><a class="mp-tab" href="calendar.html">カレンダー</a></div></div></nav>
+<script>(function(){var sw=Math.min(screen.width,screen.height);var touch=('ontouchstart'in window||navigator.maxTouchPoints>0);if(sw<700&&touch){document.documentElement.classList.add('mp-phone');if(window.innerWidth>760)document.documentElement.style.zoom=(window.innerWidth/430);}else if(sw>=700&&touch){document.documentElement.classList.add('mp-tablet');}})();</script><script>try{var r=JSON.parse(localStorage.getItem('mp-read')||'{}');r['reports']='2026-12-22';localStorage.setItem('mp-read',JSON.stringify(r));}catch(e){}</script><nav class="mp-nav" aria-label="12月22日(火)マーケット情報"><div class="mp-row"><a class="mp-home" href="index.html">12月22日(火)マーケット情報</a><div class="mp-tabs"><a class="mp-tab" href="economy.html">経済ニュース</a><a class="mp-tab" href="articles.html">記事一覧</a><a class="mp-tab" href="funds.html">基準価額</a><a class="mp-tab" href="reports.html" aria-current="page">レポート</a><a class="mp-tab" href="calendar.html">カレンダー</a></div></div></nav>
 <div class="mp-page-head"><svg class="mp-page-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5h17l9 9v29a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#fffaf0" stroke="#274b73" stroke-width="2.5" stroke-linejoin="round"/><path d="M30 5v9h9" fill="#dce6f7" stroke="#274b73" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 22h16M16 28h16M16 34h10" stroke="#8a5a12" stroke-width="2.4" stroke-linecap="round"/><circle cx="35" cy="37" r="6" fill="#f6c453" stroke="#d9a441" stroke-width="2"/><path d="M32.5 37l2 2 3.5-4" fill="none" stroke="#7a4a00" stroke-width="2" stroke-linecap="round"/></svg>マーケットレポート一覧</div>
 
 
@@ -459,7 +488,7 @@ render();
    スマホでは折りたたみ式のコンパクトなバーにし、本文を主役にする。 */
 .filters{top:var(--mp-nav-h,0px) !important;z-index:900 !important}
 .mp-filter-toggle{display:none}
-@media (max-width:760px), (max-device-width:699px){
+@media (max-width:699px), (max-device-width:699px){
  .filters{padding:8px 0 !important}
  .mp-filter-toggle{display:flex;align-items:center;gap:8px;width:100%;
   min-height:40px;padding:8px 12px;border:1px solid var(--line2,#c3cedb);
