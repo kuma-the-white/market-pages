@@ -43,6 +43,7 @@ main{display:flex;flex-direction:column;gap:12px;flex:1}
 .card-desc{font-size:13.5px;color:var(--muted);line-height:1.45}
 .card-meta{font-size:12.5px;font-weight:700;color:var(--accent);margin-top:2px}
 .new-badge{display:inline-block;vertical-align:2px;margin-left:8px;padding:2px 8px;border-radius:999px;background:#b4232a;color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em}
+.new-badge[hidden]{display:none}
 .card.stale{opacity:.72}
 .card.stale .card-meta{color:var(--muted)}
 .chev{align-self:center;font-size:26px;color:var(--muted);padding:0 14px 0 4px}
@@ -86,10 +87,10 @@ html.mp-phone .dateline{text-align:left}
   <header>
     <p class="kicker">MORNING MARKET PAGES</p>
     <h1>マーケット朝刊</h1>
-    <p class="dateline">2026年12月22日（火）<span class="upd">　21:25 更新</span></p>
+    <p class="dateline">2026年12月22日（火）<span class="upd">　21:28 更新</span></p>
   </header>
   <main>
-      <a class="card" href="economy.html" style="--accent:#b4232a">
+      <a class="card" href="economy.html" style="--accent:#b4232a" data-key="economy" data-date="2026-12-22">
         <span class="bar" aria-hidden="true"></span>
         <span class="card-body">
           <span class="card-title">経済ニュースまとめ<span class="new-badge">NEW</span></span>
@@ -98,7 +99,7 @@ html.mp-phone .dateline{text-align:left}
         </span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
-      <a class="card" href="articles.html" style="--accent:#8a5a12">
+      <a class="card" href="articles.html" style="--accent:#8a5a12" data-key="articles" data-date="2026-12-22">
         <span class="bar" aria-hidden="true"></span>
         <span class="card-body">
           <span class="card-title">ロイター・Bloomberg記事一覧<span class="new-badge">NEW</span></span>
@@ -107,7 +108,7 @@ html.mp-phone .dateline{text-align:left}
         </span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
-      <a class="card" href="funds.html" style="--accent:#1d5c4d">
+      <a class="card" href="funds.html" style="--accent:#1d5c4d" data-key="funds" data-date="2026-12-22">
         <span class="bar" aria-hidden="true"></span>
         <span class="card-body">
           <span class="card-title">基準価額一覧<span class="new-badge">NEW</span></span>
@@ -116,7 +117,7 @@ html.mp-phone .dateline{text-align:left}
         </span>
         <span class="chev" aria-hidden="true">›</span>
       </a>
-      <a class="card" href="reports.html" style="--accent:#274b73">
+      <a class="card" href="reports.html" style="--accent:#274b73" data-key="reports" data-date="2026-12-22">
         <span class="bar" aria-hidden="true"></span>
         <span class="card-body">
           <span class="card-title">マーケットレポート一覧<span class="new-badge">NEW</span></span>
@@ -136,5 +137,25 @@ html.mp-phone .dateline{text-align:left}
   </a>
   <footer>毎朝更新。リンクを知っている人だけが見られます。</footer>
 </div>
+<script>
+(function(){
+  function readMap(){try{return JSON.parse(localStorage.getItem('mp-read')||'{}');}catch(e){return {};}}
+  function apply(){
+    var r=readMap();
+    document.querySelectorAll('.card[data-key]').forEach(function(c){
+      var b=c.querySelector('.new-badge');
+      if(b) b.hidden=(r[c.dataset.key]===c.dataset.date);
+    });
+  }
+  document.querySelectorAll('.card[data-key]').forEach(function(c){
+    c.addEventListener('click',function(){
+      try{var r=readMap();r[c.dataset.key]=c.dataset.date;localStorage.setItem('mp-read',JSON.stringify(r));}catch(e){}
+      var b=c.querySelector('.new-badge');if(b)b.hidden=true;
+    });
+  });
+  apply();
+  window.addEventListener('pageshow',apply);
+})();
+</script>
 </body>
 </html>
