@@ -176,6 +176,15 @@ html,body{overscroll-behavior-y:auto}
 @media (min-width:1000px) and (min-device-width:1000px){.mp-info{width:min(1180px,calc(100% - 32px))}}
 .overlay,.backdrop{z-index:2000 !important}
 .compare-bar{z-index:2100 !important}
+/* 閉じた折りたたみ・ダイアログの中身を明示的に隠す。
+   Safari（iPad）では、閉じた details の中身（グリッドのタイル等）が
+   空白の帯として高さを持って残ることがある（2026-12-23 本人写真で確認:
+   「その他の指標」の下に大きな空白ができ、経済トピックが下へずれた）。
+   UA任せにせず、閉じている間は display:none で確実に消す。 */
+.other-ind:not([open]) .other-body{display:none !important}
+dialog.chart-panel:not([open]){display:none !important}
+/* 記事2列グリッドの子が内容幅で押し広げられて段差にならないようにする */
+#topic-list>article,#hokkaido-list>article{min-width:0}
 @media (max-device-width:699px){
  .tiles{grid-template-columns:repeat(2,1fr) !important}
  .wrap{max-width:none !important}
@@ -264,7 +273,7 @@ html.mp-phone .card{grid-template-columns:1fr !important}
 </style>
 <script>(function(){var sw=Math.min(screen.width,screen.height);var touch=('ontouchstart'in window||navigator.maxTouchPoints>0);if(sw<700&&touch){document.documentElement.classList.add('mp-phone');if(window.innerWidth>760)document.documentElement.style.zoom=(window.innerWidth/430);}else if(sw>=700&&touch){document.documentElement.classList.add('mp-tablet');}})();</script><script>try{var r=JSON.parse(localStorage.getItem('mp-read')||'{}');r['articles']='2026-12-23';localStorage.setItem('mp-read',JSON.stringify(r));}catch(e){}</script><nav class="mp-nav" aria-label="12月23日(水)マーケット情報"><div class="mp-row"><a class="mp-home" href="index.html">12月23日(水)マーケット情報</a><div class="mp-tabs"><a class="mp-tab" href="economy.html">経済ニュース</a><a class="mp-tab" href="articles.html" aria-current="page">記事一覧</a><a class="mp-tab" href="funds.html">基準価額</a><a class="mp-tab" href="reports.html">レポート</a><a class="mp-tab" href="calendar.html">カレンダー</a></div></div></nav>
 <div class="mp-page-head"><svg class="mp-page-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="14" fill="#dceef7" stroke="#8a5a12" stroke-width="2.5"/><path d="M7 21h28M21 7c4 4 4 24 0 28M21 7c-4 4-4 24 0 28" fill="none" stroke="#8a5a12" stroke-width="1.8"/><circle cx="33" cy="33" r="8" fill="#fffaf0" stroke="#b4232a" stroke-width="2.8"/><path d="M39 39l6 6" stroke="#b4232a" stroke-width="3.5" stroke-linecap="round"/></svg>ロイター・Bloomberg記事一覧</div>
-<p class="mp-info"><strong>2026年12月23日分</strong><span class="mp-info-sep">｜</span>サイト更新 12月23日07:29<span class="mp-info-sep">｜</span>テーマで絞り込めます。指標タイルをタップすると推移グラフが出ます。</p>
+<p class="mp-info"><strong>2026年12月23日分</strong><span class="mp-info-sep">｜</span>サイト更新 12月23日12:54<span class="mp-info-sep">｜</span>テーマで絞り込めます。指標タイルをタップすると推移グラフが出ます。</p>
 
 
 <main class="wrap">
