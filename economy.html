@@ -114,8 +114,10 @@
   .chart-ico{flex:none;color:var(--muted);line-height:0;margin-top:3px}
   .tile.selected{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
   .tile.selected .chart-ico{color:var(--navy)}
-  .chart-panel{width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+  dialog.chart-panel:not([open]){display:none}
+  .chart-panel{position:fixed;inset:0;margin:auto;height:fit-content;z-index:1000;width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px 18px 12px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
   .chart-panel::backdrop{background:rgba(10,14,20,.55)}
+  .chart-panel.fallback-open{box-shadow:0 0 0 100vmax rgba(10,14,20,.55),0 18px 50px rgba(0,0,0,.28)}
   .chart-panel[open]{animation:chart-pop .18s ease-out}
   @keyframes chart-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){ .chart-panel[open]{animation:none} }
@@ -218,6 +220,14 @@ html,body{overscroll-behavior-y:auto}
    UA任せにせず、閉じている間は display:none で確実に消す。 */
 .other-ind:not([open]) .other-body{display:none !important}
 dialog.chart-panel:not([open]){display:none !important}
+/* 経済ニュースのグラフ拡大（dialog）はUA任せの中央配置にしない。
+   iPad Safariでは dialog:modal の配置・高さが通常と異なり、タップしても
+   画面外・不可視になって拡大されないように見えることがある
+   （2026-12-29 本人報告）。fixed+inset+margin:auto+height:fit-content と
+   vh→dvh フォールバックを明示し、記事一覧の div モーダルにも同じ手当て。 */
+dialog.chart-panel[open]{position:fixed;inset:0;margin:auto;height:fit-content;
+ max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);z-index:2000}
+.dialog{max-height:92vh;max-height:92dvh}
 /* 記事2列グリッドの子が内容幅で押し広げられて段差にならないようにする */
 #topic-list>article,#hokkaido-list>article{min-width:0}
 @media (max-device-width:699px){
@@ -310,7 +320,7 @@ html.mp-phone .card{grid-template-columns:1fr !important}
 }
 </style>
 <script>(function(){var sw=Math.min(screen.width,screen.height);var touch=('ontouchstart'in window||navigator.maxTouchPoints>0);if(sw<700&&touch){document.documentElement.classList.add('mp-phone');if(window.innerWidth>760)document.documentElement.style.zoom=(window.innerWidth/430);}else if(sw>=700&&touch){document.documentElement.classList.add('mp-tablet');}})();</script><script>try{var r=JSON.parse(localStorage.getItem('mp-read')||'{}');r['economy']='2026-12-29';localStorage.setItem('mp-read',JSON.stringify(r));}catch(e){}</script><nav class="mp-nav" aria-label="12月29日(火)マーケット情報"><div class="mp-row"><a class="mp-home" href="index.html">12月29日(火)マーケット情報</a><div class="mp-tabs"><a class="mp-tab" href="economy.html" aria-current="page">経済ニュース</a><a class="mp-tab" href="articles.html">記事一覧</a><a class="mp-tab" href="funds.html">基準価額</a><a class="mp-tab" href="reports.html">レポート</a><a class="mp-tab" href="calendar.html">カレンダー</a></div></div></nav>
-<p class="mp-info"><strong>2026年12月29日分</strong><span class="mp-info-sep">｜</span>サイト更新 12月29日08:16<span class="mp-info-sep">｜</span>指標タイルをタップすると推移グラフが出ます。グラフに触れると日付と数値が分かります。</p>
+<p class="mp-info"><strong>2026年12月29日分</strong><span class="mp-info-sep">｜</span>サイト更新 12月29日12:27<span class="mp-info-sep">｜</span>指標タイルをタップすると推移グラフが出ます。グラフに触れると日付と数値が分かります。</p>
 
 
 <div class="wrap">
@@ -891,6 +901,7 @@ html.mp-phone .card{grid-template-columns:1fr !important}
   }
 
   var lastTile = null;
+  var fallbackOpen = false;
   function open(key, tile){
     if(key !== currentKey) selectedDate = null;
     currentKey = key;
@@ -898,17 +909,67 @@ html.mp-phone .card{grid-template-columns:1fr !important}
     else if(months === 0 || months > 60) months = 12;
     buildPeriods();
     if(tile) lastTile = tile;
-    if(!panel.open) panel.showModal();
+    if(!panel.open){
+      try{
+        if(typeof panel.showModal !== 'function') throw new Error('showModal unavailable');
+        panel.showModal();
+      }catch(e){
+        /* showModal が使えない環境（タブレットのWebView等）でも
+           fixed配置＋暗幕で同じ見た目で開く */
+        panel.setAttribute('open','');
+        panel.classList.add('fallback-open');
+        fallbackOpen = true;
+      }
+    }
     setSelected();
     render();
+    /* 開いた直後のレイアウト確定後にもう一度描き直し、
+       小さい高さのまま配置されて画面外に出るのを防ぐ */
+    if(window.requestAnimationFrame){
+      requestAnimationFrame(function(){
+        if(panel.open && currentKey === key) render();
+      });
+    }
   }
-  function close(){
-    if(panel.open) panel.close();
-  }
-  panel.addEventListener('close', function(){
+  function afterClose(){
+    panel.classList.remove('fallback-open');
+    fallbackOpen = false;
     currentKey = null;
     setSelected();
     if(lastTile) lastTile.focus({preventScroll:true});
+  }
+  function close(){
+    if(!panel.open && !fallbackOpen) return;
+    if(fallbackOpen || typeof panel.close !== 'function'){
+      panel.removeAttribute('open');
+      afterClose();
+      return;
+    }
+    try{ panel.close(); }
+    catch(e){ panel.removeAttribute('open'); afterClose(); }
+  }
+  panel.addEventListener('close', afterClose);
+  /* フォールバック時は背景（backdrop）が無いので、パネル外を
+     直接押して離したときだけ閉じる挙動とEscをここで補う */
+  var fallbackDownOutside = false;
+  document.addEventListener('pointerdown', function(e){
+    if(!fallbackOpen) return;
+    var r = panel.getBoundingClientRect();
+    fallbackDownOutside = (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+  }, true);
+  document.addEventListener('click', function(e){
+    if(!fallbackOpen) return;
+    var r = panel.getBoundingClientRect();
+    var outside = (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+    if(outside && fallbackDownOutside){
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+    }
+    fallbackDownOutside = false;
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if(fallbackOpen && e.key === 'Escape'){ e.preventDefault(); close(); }
   });
   var panelDownOutside = false;
   panel.addEventListener('pointerdown', function(e){
